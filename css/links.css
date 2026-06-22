@@ -1,0 +1,255 @@
+/* =========================================================
+   Clone fiel — bio.site/leticiarodriguescss
+   Tema: template "0" · header creative-03 · links advanced-06
+   Cores/medidas extraídas direto do CSS e do JSON originais.
+   ========================================================= */
+
+:root {
+  --primary-font: 'Lora', Georgia, serif;
+  --secondary-font: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* bio.site usa 1rem = 10px */
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--secondary-font);
+  color: #000;
+  overflow-x: hidden;
+}
+
+/* Variáveis de cor do perfil (do #app original) */
+#app {
+  --biositeColorProfile-background: url('../assets/bg.jpg') top center / cover no-repeat;
+  --biositeColorProfile-text: #000000;
+  --biositeColorProfile-buttonBackground: #818360;
+  --biositeColorProfile-buttonText: #FFFFFF;
+
+  min-height: 100dvh;
+  background: var(--biositeColorProfile-background);
+  background-attachment: fixed;
+}
+
+#main { text-align: center; }
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 95px;
+  padding-bottom: 40px;
+}
+
+/* Cada seção: coluna central de 48.5rem (485px) */
+.socials,
+.body_section {
+  max-width: 48.5rem;
+  padding: 1rem 22px;
+  margin: 0 auto;
+}
+
+/* ===================== HEADER (creative-03) ===================== */
+.header-creative-03 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding-bottom: 10px;
+  overflow: visible;
+  text-align: center;
+}
+.header-creative-03 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-creative-03 .header-bgMask { transform: translate(40%, 10%); }
+.header-creative-03 .header-fgMask { transform: translate(-15%, 0); }
+
+.header-creative-03 .header-coverWrapper {
+  position: absolute;
+  left: 50%;
+  /* as folhas "nascem" de trás da foto: pivô no centro da imagem */
+  transform-origin: 50% 52%;
+  will-change: transform, opacity;
+}
+/* camada de trás: entra girando/crescendo pra fora e para */
+.header-creative-03 .header-coverWrapper.header-bg {
+  top: -75px;
+  width: 850px;
+  height: 440px;
+  margin-left: -400px;
+  animation: leaf-enter-bg 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* camada da frente: gira no sentido oposto, com leve atraso */
+.header-creative-03 .header-coverWrapper.header-fg {
+  top: -55px;
+  z-index: 3;
+  width: 331px;
+  height: 384px;
+  margin-left: -171px;
+  animation: leaf-enter-fg 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+@keyframes leaf-enter-bg {
+  from { opacity: 0; transform: scale(0.84) rotate(-10deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes leaf-enter-fg {
+  from { opacity: 0; transform: scale(0.82) rotate(9deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Movimento contínuo das folhas (na imagem interna, pra não conflitar
+   com a animação de entrada que fica no wrapper). Começa após a entrada. */
+.header-creative-03 .header-bg .header-cover {
+  transform-origin: 50% 52%;
+  animation: leaf-float-bg 9s ease-in-out 1.1s infinite;
+}
+.header-creative-03 .header-fg .header-cover {
+  transform-origin: 50% 52%;
+  animation: leaf-float-fg 7s ease-in-out 1.15s infinite;
+}
+
+@keyframes leaf-float-bg {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(3.5deg); }
+  50%  { transform: rotate(0deg); }
+  75%  { transform: rotate(-3.5deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes leaf-float-fg {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-5deg); }
+  50%  { transform: rotate(0deg); }
+  75%  { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.header-creative-03 .header-mainImageWrapper {
+  position: relative;
+  z-index: 2;
+  width: 319px;
+  height: 317px;
+  margin-top: 16px;
+  animation: header-fadeIn 0.4s ease-out;
+}
+.header-creative-03 .header-mainImageWrapper clipPath {
+  transform: translate(-10.5%, -10.5%);
+}
+.header-creative-03 .header-mainImageWrapper .header-mainImage { width: 100%; }
+
+.header-creative-03 .header-name {
+  box-sizing: border-box;
+  max-width: 600px;
+  padding: 0 24px;
+  margin: 54px 0 0;
+  overflow-wrap: break-word;
+  font-family: var(--primary-font);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--biositeColorProfile-text);
+  animation: header-fadeIn 0.3s ease-out 0.2s both;
+}
+
+@keyframes header-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===================== REDES SOCIAIS ===================== */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  color: var(--biositeColorProfile-text);
+}
+.social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+.social a:hover { opacity: 0.6; }
+.social svg { width: 2rem; height: 2rem; }
+.social-email svg { width: 2.2rem; height: 2.2rem; }
+
+/* ===================== LINKS (advanced-06) ===================== */
+.body_section.links.advanced-06 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 0;
+  grid-gap: 12px;
+}
+
+.adv06 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  overflow: hidden;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--biositeColorProfile-buttonText);
+  background-color: var(--biositeColorProfile-buttonBackground);
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+.adv06.becameVisible { opacity: 1; transform: translateY(0); }
+.adv06:hover { box-shadow: 0 16px 36px 0 rgba(0, 0, 0, 0.18); }
+
+.adv06-thumbnail {
+  max-width: 100%;
+  width: 100%;
+  display: block;
+}
+.adv06-name {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  padding: 24px 16px;
+  font-family: var(--primary-font);
+  font-size: 14px;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+
+/* No desktop, a coluna de produtos fica mais larga (cards maiores) */
+@media (min-width: 768px) {
+  .body_section.links.advanced-06 {
+    max-width: 600px;
+    grid-gap: 16px;
+  }
+  .adv06-name { font-size: 16px; padding: 26px 18px; }
+}
+@media (min-width: 1100px) {
+  .body_section.links.advanced-06 { max-width: 680px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
